@@ -1,0 +1,3 @@
+Model,Total Cost [$],Total Discomfort,Total Cycles,Total Energy [kWh]
+Baseline,1985.52,196013.95,1,14015.20
+PI-DRL,1283.64,4202.82,3281,9525.87

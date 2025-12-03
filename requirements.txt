@@ -1,0 +1,24 @@
+# PI-DRL HVAC Control Framework
+# Physics-Informed Deep Reinforcement Learning for Residential HVAC
+# Requirements for Applied Energy publication
+
+# Core scientific computing
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+
+# Machine learning
+stable-baselines3>=2.0.0
+gymnasium>=0.28.0
+torch>=2.0.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Data download
+requests>=2.28.0
+
+# Progress bars
+tqdm>=4.65.0
+rich>=13.0.0

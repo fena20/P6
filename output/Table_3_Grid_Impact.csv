@@ -1,0 +1,4 @@
+Model,Avg Peak Power [kW],Avg Off-Peak Power [kW]
+Baseline,4.000,4.000
+PI-DRL,2.271,2.836
+Reduction (%),43.2%,N/A

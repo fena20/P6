@@ -1,0 +1,20 @@
+Category,Parameter,Value
+Physical,R_i (Internal Resistance),1.0 K/kW
+Physical,R_w (Wall Resistance),8.0 K/kW
+Physical,R_o (Outer Resistance),10.0 K/kW
+Physical,C_in (Air Capacity),1000.0 kJ/K
+Physical,C_m (Mass Capacity),20000.0 kJ/K
+HVAC,Q_hvac (Heating Capacity),4.0 kW
+HVAC,Lockout Time,15 min
+Comfort,T_setpoint,21.0 °C
+Comfort,Deadband,±1.5 °C
+Comfort,Comfort Range,19.5-24.0 °C
+PPO,Learning Rate,0.0003
+PPO,Gamma,0.99
+PPO,N_steps,2048
+PPO,Batch Size,64
+PPO,N_epochs,10
+PPO,Clip Range,0.2
+Reward,λ_cost,10.0
+Reward,λ_discomfort,1.0
+Reward,λ_penalty,5.0
