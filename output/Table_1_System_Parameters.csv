@@ -1,0 +1,24 @@
+Parameter,Value
+R_i (Indoor-Mass Resistance),0.0050 K/W
+R_w (Wall Resistance),0.0100 K/W
+R_o (Outdoor Resistance),0.0020 K/W
+C_in (Indoor Capacitance),500000 J/K
+C_m (Mass Capacitance),2000000 J/K
+Q_hvac (Heating Power),4000 W
+Lockout Time,15 min
+Setpoint,21.0°C
+Deadband,±1.5°C
+Comfort Band Low,19.5°C
+Comfort Band High,24.0°C
+PPO Learning Rate,0.0003
+PPO N Steps,2048
+PPO Batch Size,64
+PPO N Epochs,10
+PPO Gamma,0.99
+PPO GAE Lambda,0.95
+PPO Clip Range,0.2
+PPO Entropy Coef,0.01
+Lambda Cost,5.0
+Lambda Discomfort,1.0
+Lambda Penalty,3.0
+Domain Randomization Factor,±15.0%

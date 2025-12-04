@@ -1,0 +1,3 @@
+Phase,Total Timesteps,Masked OFF Actions,Masked ON Actions,Mask Active (%)
+Training,301056,55542,5347,20.23%
+Testing,210144,50582,0,24.07%
