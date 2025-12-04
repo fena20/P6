@@ -1,3 +1,3 @@
 Controller,Total Cost ($),Total Discomfort,Total Cycles,Total Energy (kWh),Comfort Band %,Mean T_in (°C)
 Baseline,496.13,601628.85,3559,3559.00,88.8%,21.75
-PI-DRL,501.33,703031.55,3614,3614.00,86.5%,22.02
+PI-DRL,481.85,516952.73,3462,3462.00,82.1%,21.28

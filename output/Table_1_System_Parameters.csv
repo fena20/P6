@@ -10,15 +10,16 @@ Setpoint,21.0°C
 Deadband,±1.5°C
 Comfort Band Low,19.5°C
 Comfort Band High,24.0°C
-PPO Learning Rate,0.0003
+PPO Learning Rate,0.0001
 PPO N Steps,2048
 PPO Batch Size,64
 PPO N Epochs,10
 PPO Gamma,0.99
 PPO GAE Lambda,0.95
-PPO Clip Range,0.2
-PPO Entropy Coef,0.01
-Lambda Cost,5.0
-Lambda Discomfort,1.0
-Lambda Penalty,3.0
+PPO Clip Range,0.15
+PPO Entropy Coef,0.02
+W_cost,1.0
+W_disc,10.0
+W_switch,0.2
+W_peak,0.5
 Domain Randomization Factor,±15.0%
