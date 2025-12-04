@@ -42,13 +42,62 @@ def download_and_extract_data():
         zip_data = response.read()
     
     print("Extracting data...")
-    with zipfile.ZipFile(io.BytesIO(zip_data)) as zip_ref:
-        zip_ref.extractall("temp_data")
+    zip_file = zipfile.ZipFile(io.BytesIO(zip_data))
     
-    # Load CSV files
-    elec_whe = pd.read_csv("temp_data/Electricity_WHE.csv")
-    elec_hpe = pd.read_csv("temp_data/Electricity_HPE.csv")
-    climate = pd.read_csv("temp_data/Climate_Hourly.csv")
+    # Find files by basename patterns
+    elec_whe_file = None
+    elec_hpe_file = None
+    climate_file = None
+    
+    for file_info in zip_file.namelist():
+        # Get basename (filename without path)
+        basename = os.path.basename(file_info)
+        # Remove extension for comparison
+        basename_no_ext = os.path.splitext(basename)[0]
+        
+        if basename_no_ext.startswith("Electricity_WHE"):
+            elec_whe_file = file_info
+        elif basename_no_ext.startswith("Electricity_HPE"):
+            elec_hpe_file = file_info
+        elif basename_no_ext.startswith("Climate_HourlyWeathe"):
+            climate_file = file_info
+    
+    if elec_whe_file is None:
+        raise FileNotFoundError("Could not find file starting with 'Electricity_WHE'")
+    if elec_hpe_file is None:
+        raise FileNotFoundError("Could not find file starting with 'Electricity_HPE'")
+    if climate_file is None:
+        raise FileNotFoundError("Could not find file starting with 'Climate_HourlyWeathe'")
+    
+    print(f"Found files: {elec_whe_file}, {elec_hpe_file}, {climate_file}")
+    
+    # Extract to temp directory
+    zip_file.extractall("temp_data")
+    
+    # Helper function to read CSV with multiple encoding attempts
+    def read_csv_robust(filepath):
+        encodings = ['utf-8', 'latin-1', 'cp1252']
+        separators = [',', '\t', ';']
+        
+        for encoding in encodings:
+            for sep in separators:
+                try:
+                    return pd.read_csv(filepath, encoding=encoding, sep=sep)
+                except:
+                    continue
+        # Last resort: try default pandas read
+        return pd.read_csv(filepath)
+    
+    # Load files (handle both CSV and text files, with subdirectories)
+    elec_whe_path = os.path.join("temp_data", elec_whe_file)
+    elec_hpe_path = os.path.join("temp_data", elec_hpe_file)
+    climate_path = os.path.join("temp_data", climate_file)
+    
+    elec_whe = read_csv_robust(elec_whe_path)
+    elec_hpe = read_csv_robust(elec_hpe_path)
+    climate = read_csv_robust(climate_path)
+    
+    print(f"Loaded data shapes: WHE={elec_whe.shape}, HPE={elec_hpe.shape}, Climate={climate.shape}")
     
     return elec_whe, elec_hpe, climate
 
@@ -89,15 +138,15 @@ def preprocess_data(elec_whe, elec_hpe, climate):
     # Create 1-minute index
     time_index = pd.date_range(start=start_time, end=end_time, freq='1T')
     
-    # Reindex and interpolate
-    elec_whe_1min = elec_whe.reindex(time_index, method='nearest')
-    climate_1min_aligned = climate_1min.reindex(time_index, method='time').interpolate(method='time')
+    # Reindex and interpolate (using newer pandas syntax)
+    elec_whe_1min = elec_whe.reindex(time_index).interpolate(method='time').ffill().bfill()
+    climate_1min_aligned = climate_1min.reindex(time_index).interpolate(method='time')
     
     # Merge
     df = elec_whe_1min.join(climate_1min_aligned, how='inner')
     
     # Fill any remaining NaN in T_out using forward fill
-    df['T_out'] = df['T_out'].fillna(method='ffill').fillna(method='bfill')
+    df['T_out'] = df['T_out'].ffill().bfill()
     
     # Create TOU price column
     def get_tou_price(timestamp):
